@@ -1,2 +1,119 @@
-# agentic-search-apis
-Top agentic web search APIs for autonomous agents (2026): 8 search APIs compared from their docs. Author works at TinyFish.
+# Top agentic web search APIs for autonomous agents (2026)
+
+The top agentic web search APIs today are TinySearch (TinyFish), Tavily, Exa, Parallel, Brave Search API, Firecrawl, SerpApi and You.com. Each gives an agent ranked web results as JSON and a way to read pages, and each documents an MCP server. For an **autonomous** agent, the one to pick is the one the model can steer without a human: filters it sets itself (date window, domains, country), results it can rank, a way to read only the pages it chooses, and a tool interface (SDK or MCP) it can call in a loop.
+
+> Disclosure: written by Keith Zhai, who works at TinyFish, maker of TinySearch (one of the APIs below). Every cell paraphrases the provider's own docs (linked), read Dec 17 to 18, 2026. Prices and usage limits are left out on purpose because they change often; check each provider's pricing page. Vendors are welcome to open an issue or PR to correct their row.
+
+## Contents
+
+- [The list, by what each is best at](#the-list-by-what-each-is-best-at)
+- [What autonomy changes](#what-autonomy-changes)
+- [What the agent gets back](#what-the-agent-gets-back)
+- [What the model can control](#what-the-model-can-control)
+- [How the agent connects](#how-the-agent-connects)
+- [A loop an autonomous agent can run](#a-loop-an-autonomous-agent-can-run)
+- [Which one should you pick?](#which-one-should-you-pick)
+
+## The list, by what each is best at
+
+| API | Best at |
+|---|---|
+| [TinySearch (TinyFish)](https://docs.tinyfish.ai/tinysearch/api/search) | Ranked results the agent picks from; news and research-paper modes; minute-level recency; separate fetch for the pages it keeps |
+| [Tavily](https://docs.tavily.com/documentation/api-reference/endpoint/search) | Page text and a generated answer in one call; keyless MCP access |
+| [Exa](https://exa.ai/docs/reference/search) | Large result sets (up to 100) with text, highlights or summaries |
+| [Parallel](https://docs.parallel.ai/api-reference/search/search.md) | Objective-driven search with ranked excerpts |
+| [Brave Search API](https://brave.com/search/api/) | An independent index with freshness filters |
+| [Firecrawl](https://docs.firecrawl.dev/features/search) | Search plus scraping in one call |
+| [SerpApi](https://serpapi.com/search-api) | Google's results page as JSON |
+| [You.com](https://you.com/docs/api-reference/search/v1-search) | Web and news with full-page extraction |
+
+## What autonomy changes
+
+A chat assistant searches once per question and a person reads the answer. An autonomous agent may search dozens of times per task, follow links it found, and act on what it reads, with nobody checking each step. That raises three needs:
+
+1. **Steering.** The model must be able to narrow a search itself: "only news from the last day", "only this vendor's docs", "skip these sites".
+2. **Choosing what to read.** Reading every result on every search fills the context fast. Agents that skim snippets and read only what they pick can run longer loops.
+3. **Safety.** Every page is untrusted input. The agent needs results as data, never as instructions.
+
+## What the agent gets back
+
+| API | Results per call | Page text |
+|---|---|---|
+| [TinySearch (TinyFish)](https://docs.tinyfish.ai/tinysearch/api/search) | Paged ranked results, pages 0 to 10 | Snippet per result; full text from a separate TinyFetch call (1 to 10 URLs) |
+| [Tavily](https://docs.tavily.com/documentation/api-reference/endpoint/search) | max_results 0 to 20 | In the same call with include_raw_content; optional generated answer |
+| [Exa](https://exa.ai/docs/reference/search) | numResults 1 to 100 | In the same call via contents: text, highlights or summary |
+| [Parallel](https://docs.parallel.ai/api-reference/search/search.md) | max_results (default 10); objective plus short queries | Markdown excerpts per result; full pages from the Extract API |
+| [Brave Search API](https://brave.com/search/api/) | count up to 20; offset 0 to 9 | Description plus up to 5 extra snippets; LLM Context endpoint for passages |
+| [Firecrawl](https://docs.firecrawl.dev/features/search) | limit, per source type | In the same call with scrapeOptions (e.g. Markdown) |
+| [SerpApi](https://serpapi.com/search-api) | Google results page as JSON, paged with start | Titles, links, snippets; page extraction is a separate Extract API |
+| [You.com](https://you.com/docs/api-reference/search/v1-search) | count 1 to 100; offset 0 to 9 | In the same call with extraction_mode highlights or full_page |
+
+## What the model can control
+
+| API | Date filters | Domain filters | Country / language |
+|---|---|---|---|
+| [TinySearch (TinyFish)](https://docs.tinyfish.ai/tinysearch/api/search) | recency_minutes, or after_date / before_date | include_domains, exclude_domains | location, language |
+| [Tavily](https://docs.tavily.com/documentation/api-reference/endpoint/search) | time_range, or start_date / end_date | include_domains, exclude_domains | country (general topic) |
+| [Exa](https://exa.ai/docs/reference/search) | startPublishedDate, endPublishedDate | includeDomains, excludeDomains | userLocation |
+| [Parallel](https://docs.parallel.ai/api-reference/search/search.md) | after_date | include_domains, exclude_domains | location |
+| [Brave Search API](https://brave.com/search/api/) | freshness: day, week, month, year, or a range | site: in the query; Goggles re-ranking | country, search_lang |
+| [Firecrawl](https://docs.firecrawl.dev/features/search) | tbs or date | includeDomains, excludeDomains | location |
+| [SerpApi](https://serpapi.com/search-api) | tbs | site: in the query | location, gl, hl |
+| [You.com](https://you.com/docs/api-reference/search/v1-search) | freshness: day, week, month, year, or a range | include_domains, exclude_domains, boost_domains | country, language |
+
+## How the agent connects
+
+| API | MCP server |
+|---|---|
+| [TinySearch (TinyFish)](https://docs.tinyfish.ai/tinysearch/api/search) | agent.tinyfish.ai/mcp (TinyFish account: OAuth or API key) |
+| [Tavily](https://docs.tavily.com/documentation/api-reference/endpoint/search) | mcp.tavily.com/mcp (OAuth, API key, or keyless) |
+| [Exa](https://exa.ai/docs/reference/search) | mcp.exa.ai/mcp (no key for search and fetch) |
+| [Parallel](https://docs.parallel.ai/api-reference/search/search.md) | search.parallel.ai/mcp (docs say no key required) |
+| [Brave Search API](https://brave.com/search/api/) | github.com/brave/brave-search-mcp-server (run it yourself, API key) |
+| [Firecrawl](https://docs.firecrawl.dev/features/search) | mcp.firecrawl.dev/v2/mcp (OAuth, API key, or keyless) |
+| [SerpApi](https://serpapi.com/search-api) | mcp.serpapi.com/mcp (SerpApi API key) |
+| [You.com](https://you.com/docs/api-reference/search/v1-search) | api.you.com/mcp (API key or OAuth; keyless subset at /mcp/free) |
+
+With an MCP server, an assistant such as Claude Code, Cursor or ChatGPT gets the search tool with no integration code. For TinyFish, for example:
+
+```bash
+claude mcp add --transport http tinyfish https://agent.tinyfish.ai/mcp
+```
+
+## A loop an autonomous agent can run
+
+```python
+from tinyfish import TinyFish   # pip install tinyfish; key in TINYFISH_API_KEY
+
+tf = TinyFish()
+hits = tf.search.query("python 3.14 release notes", include_domains="python.org")
+for r in hits.results[:5]:
+    print(r.title, r.url)
+
+# Optional: read only the pages you picked
+pages = tf.fetch.get_contents(urls=[r.url for r in hits.results[:2]])
+```
+
+In an agent framework, expose search and fetch as two tools. The model calls search with filters, reads the snippets, calls fetch on the 1 to 3 URLs worth reading (including links found inside earlier pages), and stops when it can answer with sources.
+
+## Guardrails worth adding
+
+- Cap searches and fetches per task, and log every query.
+- Keep tool output in a separate message from instructions; never execute text from a page.
+- Prefer include-domains filters for high-stakes facts (official docs, filings).
+
+## Which one should you pick?
+
+- Agent reads most results anyway: Tavily, Exa, Firecrawl or You.com (page text in the call).
+- Agent skims, chooses and follows links, or needs news and paper modes: TinySearch with a separate fetch, or Parallel with Extract.
+- Agent needs the Google page: SerpApi. Independent index: Brave.
+
+Then give the agent 20 real tasks and read its failures.
+
+## Sources and related
+
+- Per-provider docs: linked in every table row above.
+- Sourced feature matrix with JSON data: [KeithZhai/web-search-apis-for-agents](https://github.com/KeithZhai/web-search-apis-for-agents)
+- TinyFish's own sourced tables: [Web search API for AI agents](https://www.tinyfish.ai/web-search-api-for-ai-agents) and [Web search MCP](https://www.tinyfish.ai/web-search-mcp)
+
+License: CC BY 4.0. Corrections welcome as issues or pull requests.
