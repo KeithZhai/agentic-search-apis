@@ -18,7 +18,7 @@ The top agentic web search APIs today are TinySearch (TinyFish), Tavily, Exa, Pa
 
 | API | Best at |
 |---|---|
-| [TinySearch (TinyFish)](https://docs.tinyfish.ai/tinysearch/api/search) | Ranked results the agent picks from; news and research-paper modes; minute-level recency; separate fetch for the pages it keeps |
+| [TinySearch (TinyFish)](https://docs.tinyfish.ai/tinysearch/api/search) | Ranked results the agent picks from; news and research-paper modes; minute-level recency; page content per result with the optional `fetch` parameter (off by default; [OpenAPI](https://agent.tinyfish.ai/v1/openapi/search)), or a separate fetch for the pages it keeps |
 | [Tavily](https://docs.tavily.com/documentation/api-reference/endpoint/search) | Page text and a generated answer in one call; keyless MCP access |
 | [Exa](https://exa.ai/docs/reference/search) | Large result sets (up to 100) with text, highlights or summaries |
 | [Parallel](https://docs.parallel.ai/api-reference/search/search.md) | Objective-driven search with ranked excerpts |
@@ -39,7 +39,7 @@ A chat assistant searches once per question and a person reads the answer. An au
 
 | API | Results per call | Page text |
 |---|---|---|
-| [TinySearch (TinyFish)](https://docs.tinyfish.ai/tinysearch/api/search) | Paged ranked results, pages 0 to 10 | Snippet per result; full text from a separate TinyFetch call (1 to 10 URLs) |
+| [TinySearch (TinyFish)](https://docs.tinyfish.ai/tinysearch/api/search) | Paged ranked results, pages 0 to 10 | Snippet per result; page content per result with the optional `fetch` parameter (off by default; [OpenAPI](https://agent.tinyfish.ai/v1/openapi/search)), or a separate TinyFetch call (1 to 10 URLs) |
 | [Tavily](https://docs.tavily.com/documentation/api-reference/endpoint/search) | max_results 0 to 20 | In the same call with include_raw_content; optional generated answer |
 | [Exa](https://exa.ai/docs/reference/search) | numResults 1 to 100 | In the same call via contents: text, highlights or summary |
 | [Parallel](https://docs.parallel.ai/api-reference/search/search.md) | max_results (default 10); objective plus short queries | Markdown excerpts per result; full pages from the Extract API |
@@ -105,7 +105,7 @@ In an agent framework, expose search and fetch as two tools. The model calls sea
 ## Which one should you pick?
 
 - Agent reads most results anyway: Tavily, Exa, Firecrawl or You.com (page text in the call).
-- Agent skims, chooses and follows links, or needs news and paper modes: TinySearch with a separate fetch, or Parallel with Extract.
+- Agent skims, chooses and follows links, or needs news and paper modes: TinySearch (snippets by default; optional `fetch` or a separate fetch for page text), or Parallel with Extract.
 - Agent needs the Google page: SerpApi. Independent index: Brave.
 
 Then give the agent 20 real tasks and read its failures.
