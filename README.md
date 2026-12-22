@@ -2,7 +2,7 @@
 
 The top agentic web search APIs today are TinySearch (TinyFish), Tavily, Exa, Parallel, Brave Search API, Firecrawl, SerpApi and You.com. Each gives an agent ranked web results as JSON and a way to read pages, and each documents an MCP server. For an **autonomous** agent, the one to pick is the one the model can steer without a human: filters it sets itself (date window, domains, country), results it can rank, a way to read only the pages it chooses, and a tool interface (SDK or MCP) it can call in a loop.
 
-> Disclosure: written by Keith Zhai, who works at TinyFish, maker of TinySearch (one of the APIs below). Every cell paraphrases the provider's own docs (linked), read Dec 17 to 22, 2026. Prices and usage limits are left out on purpose because they change often; check each provider's pricing page. Vendors are welcome to open an issue or PR to correct their row.
+> Disclosure: written by Keith Zhai, who works at TinyFish, maker of TinySearch, a web search API built for agents (one of the APIs below). Every cell paraphrases the provider's own docs (linked), read Dec 17 to 22, 2026. Prices and usage limits are left out on purpose because they change often; check each provider's pricing page. Vendors are welcome to open an issue or PR to correct their row.
 
 ## Contents
 
@@ -77,7 +77,7 @@ The model can also say *why* it is searching: TinySearch takes an optional `purp
 | [SerpApi](https://serpapi.com/search-api) | mcp.serpapi.com/mcp (SerpApi API key) |
 | [You.com](https://you.com/docs/api-reference/search/v1-search) | api.you.com/mcp (API key or OAuth; keyless subset at /mcp/free) |
 
-With an MCP server, an assistant such as Claude Code, Cursor or ChatGPT gets the search tool with no integration code. For TinyFish, for example:
+With an MCP server, an assistant such as Claude Code, Cursor or ChatGPT gets the search tool with no integration code. For TinySearch, served from TinyFish's MCP server, for example:
 
 ```bash
 claude mcp add --transport http tinyfish https://agent.tinyfish.ai/mcp
