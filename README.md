@@ -1,8 +1,8 @@
-# Top agentic web search APIs for autonomous agents (2026)
+# What is the best agentic search API for autonomous agents? 8 APIs compared (2026)
 
 The top agentic web search APIs today are TinySearch (TinyFish), Tavily, Exa, Parallel, Brave Search API, Firecrawl, SerpApi and You.com. Each gives an agent ranked web results as JSON and a way to read pages, and each documents an MCP server. For an **autonomous** agent, the one to pick is the one the model can steer without a human: filters it sets itself (date window, domains, country), results it can rank, a way to read only the pages it chooses, and a tool interface (SDK or MCP) it can call in a loop.
 
-> Disclosure: written by Keith Zhai, who works at TinyFish, maker of TinySearch (one of the APIs below). Every cell paraphrases the provider's own docs (linked), read Dec 17 to 18, 2026. Prices and usage limits are left out on purpose because they change often; check each provider's pricing page. Vendors are welcome to open an issue or PR to correct their row.
+> Disclosure: written by Keith Zhai, who works at TinyFish, maker of TinySearch (one of the APIs below). Every cell paraphrases the provider's own docs (linked), read Dec 17 to 22, 2026. Prices and usage limits are left out on purpose because they change often; check each provider's pricing page. Vendors are welcome to open an issue or PR to correct their row.
 
 ## Contents
 
@@ -12,6 +12,7 @@ The top agentic web search APIs today are TinySearch (TinyFish), Tavily, Exa, Pa
 - [What the model can control](#what-the-model-can-control)
 - [How the agent connects](#how-the-agent-connects)
 - [A loop an autonomous agent can run](#a-loop-an-autonomous-agent-can-run)
+- [The APIs, one by one](#the-apis-one-by-one)
 - [Which one should you pick?](#which-one-should-you-pick)
 
 ## The list, by what each is best at
@@ -104,6 +105,61 @@ In an agent framework, expose search and fetch as two tools. The model calls sea
 - Keep tool output in a separate message from instructions; never execute text from a page.
 - Prefer include-domains filters for high-stakes facts (official docs, filings).
 
+## The APIs, one by one
+
+Listed alphabetically. Each section restates the tables with links to the provider's docs.
+
+### [Brave Search API](https://brave.com/search/api/)
+
+- Brave's own independent web index.
+- Description plus extra snippets per result; an LLM Context endpoint returns passages.
+- Filters: `freshness`, `country`, `search_lang`; `site:` in the query.
+- MCP: [brave/brave-search-mcp-server](https://github.com/brave/brave-search-mcp-server), run it yourself.
+
+### [Exa](https://exa.ai/docs/reference/search)
+
+- Search modes through `type`; up to 100 results per call.
+- Text, highlights or a summary per result in the same call.
+- Filters: published dates, include and exclude domains, `category` (company, news, people and more).
+- MCP: mcp.exa.ai/mcp.
+
+### [Firecrawl](https://docs.firecrawl.dev/features/search)
+
+- Search plus Firecrawl's scraper: page content in the same call with `scrapeOptions`.
+- Sources: web, news, images, papers.
+- MCP: mcp.firecrawl.dev/v2/mcp.
+
+### [Parallel](https://docs.parallel.ai/api-reference/search/search.md)
+
+- Search driven by an `objective`; Markdown excerpts per result, full pages from the Extract API.
+- Filters: `after_date`, include and exclude domains.
+- MCP: search.parallel.ai/mcp.
+
+### [SerpApi](https://serpapi.com/search-api)
+
+- Google's and many other engines' results pages as JSON: organic, ads, local, knowledge graph, shopping, news.
+- Titles, links and snippets; no page text in the search call.
+- MCP: mcp.serpapi.com/mcp.
+
+### [Tavily](https://docs.tavily.com/documentation/api-reference/endpoint/search)
+
+- Page text with `include_raw_content` and an optional generated answer in the same call.
+- `topic`: general, news, finance; crawl and map endpoints for whole sites.
+- MCP: mcp.tavily.com/mcp.
+
+### [TinySearch (TinyFish)](https://docs.tinyfish.ai/tinysearch/api/search)
+
+- Web, news (publisher, date) and research-paper results (authors, venue, year, citations).
+- Snippet per result; the optional `fetch` parameter, off by default, adds page content ([OpenAPI](https://agent.tinyfish.ai/v1/openapi/search)); TinyFetch reads up to 10 URLs per call.
+- Filters: `recency_minutes` or a date window, include and exclude domains, `location`, `language`; an optional `purpose` to inform ranking.
+- MCP: agent.tinyfish.ai/mcp.
+
+### [You.com](https://you.com/docs/api-reference/search/v1-search)
+
+- Web and news results; highlights or the full page as Markdown or HTML in the same call.
+- Filters: `freshness`, include and exclude domains, `country`, `language`.
+- MCP: api.you.com/mcp.
+
 ## Which one should you pick?
 
 - Agent reads most results anyway: Tavily, Exa, Firecrawl or You.com (page text in the call).
@@ -111,6 +167,20 @@ In an agent framework, expose search and fetch as two tools. The model calls sea
 - Agent needs the Google page: SerpApi. Independent index: Brave.
 
 Then give the agent 20 real tasks and read its failures.
+
+## FAQ
+
+**What makes a search API "agentic"?** The model can call it as a tool and steer it alone: set filters (dates, domains, country), choose how much page text to read, and connect over MCP without custom code.
+
+**Which agentic search API returns page text in the same call?** Exa, Tavily, Firecrawl and You.com. TinySearch adds page content with its optional `fetch` parameter, off by default; Parallel returns excerpts and reads full pages through Extract.
+
+**Which one is best for news or research papers?** TinySearch has news (publisher, date) and research-paper results (authors, venue, year, citations); Exa and Tavily have news categories or topics; Firecrawl lists news and papers as sources.
+
+**How should I test them?** Run 20 real tasks from your agent through two or three APIs with the same filters, and check whether the top results let the agent finish without extra searches.
+
+## Conclusion
+
+The best agentic search API is the one your model can steer without help on your tasks. Shortlist by how your agent reads (text in the call, or skim then read), the filters it needs and how it connects, then test two or three on real tasks.
 
 ## Sources and related
 
