@@ -120,7 +120,7 @@ Listed alphabetically. Each section restates the tables with links to the provid
 
 - Search modes through `type`; up to 100 results per call.
 - Text, highlights or a summary per result in the same call.
-- Filters: published dates, include and exclude domains, `category` (company, news, people and more).
+- Filters: published dates, include and exclude domains (hostnames, path prefixes or wildcard subdomains). The older `category` filter is marked legacy; the docs say to describe the kind of page in the query.
 - MCP: mcp.exa.ai/mcp.
 
 ### [Firecrawl](https://docs.firecrawl.dev/features/search)
