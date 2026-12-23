@@ -19,7 +19,7 @@ The top agentic web search APIs today are TinySearch (TinyFish), Tavily, Exa, Pa
 
 | API | Best at |
 |---|---|
-| [TinySearch (TinyFish)](https://docs.tinyfish.ai/tinysearch/api/search) | Ranked results the agent picks from; news and research-paper modes; minute-level recency; page content per result with the optional `fetch` parameter (off by default; [OpenAPI](https://agent.tinyfish.ai/v1/openapi/search)), or a separate fetch for the pages it keeps |
+| [TinySearch (TinyFish)](https://docs.tinyfish.ai/tinysearch/api/search) | Ranked results the agent picks from; news and research-paper modes; minute-level recency; page content per result with the optional `fetch` parameter (off by default; [docs](https://docs.tinyfish.ai/tinysearch/how-to/search-with-content)), or a separate fetch for the pages it keeps |
 | [Tavily](https://docs.tavily.com/documentation/api-reference/endpoint/search) | Page text and a generated answer in one call; keyless MCP access |
 | [Exa](https://exa.ai/docs/reference/search) | Large result sets (up to 100) with text, highlights or summaries |
 | [Parallel](https://docs.parallel.ai/api-reference/search/search.md) | Objective-driven search with ranked excerpts |
@@ -40,7 +40,7 @@ A chat assistant searches once per question and a person reads the answer. An au
 
 | API | Results per call | Page text |
 |---|---|---|
-| [TinySearch (TinyFish)](https://docs.tinyfish.ai/tinysearch/api/search) | Paged ranked results, pages 0 to 10 | Snippet per result; page content per result with the optional `fetch` parameter (off by default; [OpenAPI](https://agent.tinyfish.ai/v1/openapi/search)), or a separate TinyFetch call (1 to 10 URLs) |
+| [TinySearch (TinyFish)](https://docs.tinyfish.ai/tinysearch/api/search) | Paged ranked results, pages 0 to 10 | Snippet per result; page content per result with the optional `fetch` parameter (off by default; [docs](https://docs.tinyfish.ai/tinysearch/how-to/search-with-content)), or a separate TinyFetch call (1 to 10 URLs) |
 | [Tavily](https://docs.tavily.com/documentation/api-reference/endpoint/search) | max_results 0 to 20 | In the same call with include_raw_content; optional generated answer |
 | [Exa](https://exa.ai/docs/reference/search) | numResults 1 to 100 | In the same call via contents: text, highlights or summary |
 | [Parallel](https://docs.parallel.ai/api-reference/search/search.md) | max_results (default 10); objective plus short queries | Markdown excerpts per result; full pages from the Extract API |
@@ -150,7 +150,7 @@ Listed alphabetically. Each section restates the tables with links to the provid
 ### [TinySearch (TinyFish)](https://docs.tinyfish.ai/tinysearch/api/search)
 
 - Web, news (publisher, date) and research-paper results (authors, venue, year, citations).
-- Snippet per result; the optional `fetch` parameter, off by default, adds page content ([OpenAPI](https://agent.tinyfish.ai/v1/openapi/search)); TinyFetch reads up to 10 URLs per call.
+- Snippet per result; the optional `fetch` parameter, off by default, adds page content ([docs](https://docs.tinyfish.ai/tinysearch/how-to/search-with-content)); TinyFetch reads up to 10 URLs per call.
 - Filters: `recency_minutes` or a date window, include and exclude domains, `location`, `language`; an optional `purpose` to inform ranking.
 - MCP: agent.tinyfish.ai/mcp.
 
