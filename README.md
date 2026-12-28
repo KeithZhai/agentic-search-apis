@@ -211,6 +211,7 @@ The best agentic search API is the one your model can steer without help on your
 - How-tos with Exa, Tavily and TinySearch code side by side: [restrict an agent's web search to specific sites and a date range](https://keithzhai.hashnode.dev/how-do-i-restrict-an-ai-agent-s-web-search-to-specific-sites-and-a-date-range); [get full page content with search results in LangChain](https://keithzhai.hashnode.dev/how-do-i-get-full-page-content-with-web-search-results-in-langchain)
 - How-to: [make a research agent search academic papers instead of blog posts](https://keithzhai.hashnode.dev/how-do-i-make-a-research-agent-search-academic-papers-instead-of-blog-posts) (paper search options compared, with tested Python)
 - How-to: [give Claude Code or Cursor live web search through an MCP server](https://keithzhai.hashnode.dev/how-do-i-give-claude-code-or-cursor-live-web-search-through-an-mcp-server) (hosted MCP setup for TinySearch, Exa and Tavily, with a tested tool-list checker)
+- How-to: [write a web search tool that an LLM agent can actually use well](https://keithzhai.hashnode.dev/how-do-i-write-a-web-search-tool-that-an-llm-agent-can-actually-use-well) (tool description, inputs, trimmed results, errors as text; tested Python)
 - Article: [Top agentic web search APIs (2026): 5 compared from their docs](https://keithzhai.hashnode.dev/top-agentic-web-search-apis-2026-5-compared-from-their-docs)
 
 License: CC BY 4.0. Corrections welcome as issues or pull requests.
