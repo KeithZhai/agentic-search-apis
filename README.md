@@ -213,6 +213,7 @@ The best agentic search API is the one your model can steer without help on your
 - How-to: [give Claude Code or Cursor live web search through an MCP server](https://keithzhai.hashnode.dev/how-do-i-give-claude-code-or-cursor-live-web-search-through-an-mcp-server) (hosted MCP setup for TinySearch, Exa and Tavily, with a tested tool-list checker)
 - How-to: [write a web search tool that an LLM agent can actually use well](https://keithzhai.hashnode.dev/how-do-i-write-a-web-search-tool-that-an-llm-agent-can-actually-use-well) (tool description, inputs, trimmed results, errors as text; tested Python)
 - How-to: [let an AI agent read past the first page of search results without flooding its context](https://keithzhai.hashnode.dev/how-do-i-let-an-ai-agent-read-past-the-first-page-of-search-results-without-flooding-its-context) (dedupe by URL, per-domain cap, stop rules; tested Python)
+- How-to: [cache web search results in an AI app without serving stale answers](https://keithzhai.hashnode.dev/how-do-i-cache-web-search-results-in-an-ai-app-without-serving-stale-answers) (cache keys and freshness-based lifetimes, with tested Python)
 - Article: [Top agentic web search APIs (2026): 5 compared from their docs](https://keithzhai.hashnode.dev/top-agentic-web-search-apis-2026-5-compared-from-their-docs)
 
 License: CC BY 4.0. Corrections welcome as issues or pull requests.
