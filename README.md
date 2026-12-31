@@ -167,6 +167,7 @@ Listed alphabetically. Each section restates the tables with links to the provid
 - Agent needs the Google page: SerpApi. Independent index: Brave.
 
 Then give the agent 20 real tasks and read its failures.
+A tested harness for that test (recall and MRR at k, errors counted, disagreements read): [How do I compare search APIs on my own queries before choosing one?](https://keithzhai.hashnode.dev/how-do-i-compare-search-apis-on-my-own-queries-before-choosing-one)
 
 ## FAQ
 
