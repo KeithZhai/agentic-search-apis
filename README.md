@@ -216,6 +216,7 @@ The best agentic search API is the one your model can steer without help on your
 - How-to: [let an AI agent read past the first page of search results without flooding its context](https://keithzhai.hashnode.dev/how-do-i-let-an-ai-agent-read-past-the-first-page-of-search-results-without-flooding-its-context) (dedupe by URL, per-domain cap, stop rules; tested Python)
 - How-to: [cache web search results in an AI app without serving stale answers](https://keithzhai.hashnode.dev/how-do-i-cache-web-search-results-in-an-ai-app-without-serving-stale-answers) (cache keys and freshness-based lifetimes, with tested Python)
 - How-to: [log and audit every web search an AI agent makes](https://keithzhai.hashnode.dev/how-do-i-log-and-audit-every-web-search-my-ai-agent-makes) (one JSON line per search, with run ids and redaction; tested Python)
+- How-to: [stop an AI agent from running the same web search over and over](https://keithzhai.hashnode.dev/how-do-i-stop-an-ai-agent-from-running-the-same-web-search-over-and-over) (per-run guard: reuse repeats, cap searches, tell the model why; tested Python)
 - Article: [Top agentic web search APIs (2026): 5 compared from their docs](https://keithzhai.hashnode.dev/top-agentic-web-search-apis-2026-5-compared-from-their-docs)
 
 License: CC BY 4.0. Corrections welcome as issues or pull requests.
